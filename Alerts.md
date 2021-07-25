@@ -3,17 +3,17 @@
 All classes are listed below:
 
 ```
-alert 
-alert--reminder
-alert--danger
-alert--info
-alert--success
+notice
+notice-warning
+notice-error
+notice-info
+notice-success
 ```
  
 ## How to use
 
 ```
-<div class="alert">Message</div>
+<div class="notice">Message</div>
 
-<div class="alert alert--danger">Message</div>
+<div class="notice notice-error">Message</div>
 ```
