@@ -1,1 +1,1 @@
-Welcome to the wp-sms wiki!
+Welcome to the WP SMS wiki!
