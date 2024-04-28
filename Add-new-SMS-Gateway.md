@@ -23,7 +23,7 @@ use WP_SMS\Helper;
 
 class sample extends Gateway
 {
-    private $wsdl_link = ""; // The link to the gateway API
+    private $wsdl_link = ""; // The URL of the gateway's API
     public $tariff = "";
     public $unitrial = false;
     public $unit;
@@ -35,21 +35,21 @@ class sample extends Gateway
         parent::__construct();
         $this->has_key         = false; // The gateway does not require an API key (bool)
         $this->bulk_send       = false; // The gateway does not support bulk sending (bool)
-        $this->supportMedia    = false; // The gateway does not support MMS (bool)
-        $this->supportIncoming = false; // The gateway does not support incoming messages (bool)
-        $this->validateNumber  = ""; // Show valid number instruction (bool)
-        $this->help            = true; // Show help instruction (bool)
-        $this->documentUrl     = ""; // The URL of the gateway document (string)
+        $this->supportMedia    = false; // The gateway does not support sending MMS (multimedia messages) (bool)
+        $this->supportIncoming = false; // The gateway does not support receiving incoming SMS messages (bool)
+        $this->validateNumber  = ""; // Show valid phone number formats instructions (string)
+        $this->help            = true; // Whether to show help instructions for using the gateway (bool)
+        $this->documentUrl     = ""; // The URL of the gateway's documentation (string)
+
         /**
-         * The gateway fields are the fields that the user must complete in the
-         * settings section of the plugin to connect to the gateway.
-         *
-         * The fields are as follows:
-         * id: The field ID
-         * name: The field name
-         * desc: The field description
-         * type: The field type (text, select, checkbox, radio, etc.)
-         * options: The field options (array)
+         * The gatewayFields array defines the settings fields that the user needs to fill out
+         * to connect to the gateway. Each field has the following properties:
+         * 
+         * id: The unique identifier for the field
+         * name: The display name of the field
+         * desc: A description of what the field is for
+         * type: The input type of the field (e.g., text, select, checkbox)
+         * options: An array of options for select or radio input types
          */
         $this->gatewayFields = [
             'route' => [
@@ -68,54 +68,32 @@ class sample extends Gateway
     public function SendSMS()
     {
         /**
-         * From/Sender ID
-         *
+         * Apply filters to the sender ID before sending the message.
          * The sender ID is the name or number that appears on the recipient's mobile phone.
-         * The sender ID must be registered and approved by the gateway.
-         * If the sender ID is not registered, the gateway will use a default sender ID.
-         * The sender ID is optional and may not be supported by all gateways.
-         *
-         * @var string
          */
         $this->from = apply_filters('wp_sms_from', $this->from);
 
         /**
-         * Recipient mobile number
-         *
-         * The mobile number of the recipient of the message.
+         * Apply filters to the recipient's mobile number before sending the message.
          * The mobile number is required and must be validated.
-         *
-         * @var array
          */
         $this->to = apply_filters('wp_sms_to', $this->to);
 
-        /**
-         * Message content
-         *
-         * The content of the message to be sent.
+        **
+         * Apply filters to the message content before sending the message.
          * The message content is required and must be validated.
-         *
-         * @var string
          */
         $this->msg = apply_filters('wp_sms_msg', $this->msg);
 
         try {
             /**
-             * If the SMS gateway has restrictions on the structure of mobile phone numbers,
-             * you can use the helper function removeNumbersPrefix in the WP SMS plugin. This
-             * auxiliary function removes extra prefixes from mobile numbers and converts them
-             * to the format required by the SMS gateway.
-             *
-             * The following example removes the prefixes 91, 0091, +91 from a mobile number
-             * and converts the number to a format accepted by the gateway.
-             * If the international structure is accepted by the gateway,
-             * the following code is not needed.
+             * Remove extra prefixes (e.g., 91, +91, 0091) from mobile numbers if needed.
+             * This helper function converts the mobile numbers to the format required by the gateway.
              */
             $this->to = Helper::removeNumbersPrefix(['91', '+91', '0091'], $this->to);
 
             /**
-             * Set the arguments and/or parameters required to send the message
-             * and send the request to send the message using $this->request.
+             * Set the arguments and parameters required to send the message
              *
              * To check the description of the parameters,
              * refer to the class-wpsms-gateway.php file.
@@ -126,19 +104,21 @@ class sample extends Gateway
             $response  = $this->request('GET', $this->wsdl_link, $arguments, $params, true);
 
             /**
-             * After sending the message without error, we check whether
-             * the gateway sent the message successfully or not,
-             * and if there was an error, we register the error.
-             *
-             * The code below is an example, you can change it based on the parameter
-             * in which the message status is determined by the gateway.
+             * Check if the message was sent successfully by the gateway.
+             * If the gateway reports an error, throw an exception with the error message.
+             * 
+             * Note: The code below assumes that the gateway returns a `status` property
+             * in the response to indicate whether the message was sent successfully or not.
+             * You might need to update this code based on the actual response structure
+             * provided by the gateway.
              */
             if ($response->status != true) {
                 throw new Exception($response->message);
             }
 
             /**
-             * If there are other errors by the gateway, handle them as above.
+             * If there are any other errors or conditions to check for,
+             * handle them in a similar way as above.
              */
 
             /**
@@ -161,10 +141,10 @@ class sample extends Gateway
     }
 
     /**
-     * Get the balance of the user account
+     * Get the user account balance
      *
-     * In this function, by receiving the balance of the user's account,
-     * we check whether it is possible to connect to the gateway or not
+     * This function checks if it's possible to connect to the gateway
+     * by retrieving the user's account balance
      *
      * @return mixed
      */
@@ -172,40 +152,37 @@ class sample extends Gateway
     {
         try {
             /**
-             * First, check that the gateway configuration fields are complete
-             * and if not, return an error.
+             * Check if the API key is provided
              */
             if (empty($this->key)) {
                 return new WP_Error('account-credit', 'Please enter your API key.');
             }
 
             /**
-             * If the api gateway does not receive the user balance,
-             * return the following text and skip the continuation of the code.
+             * If the gateway doesn't provide the user balance, skip the rest
              */
             return 'Unable to check balance!';
 
             /**
-             * Set the argument and/or params required to receive the user account
-             * and send the request to receive the user balance using $this->request.
+             * Set the arguments and parameters to retrieve the user balance
              */
             $arguments = [];
             $params    = [];
             $response  = $this->request('GET', $this->wsdl_link, $arguments, $params, true);
 
             /**
-             * In case of not connecting to the gateway or any other error,
-             * manage it in this section.
+             * Check if the balance was retrieved successfully
              */
             if (!isset($response->balance)) {
                 throw new Exception($response->message);
             }
 
             /**
-             * If the connection to the gateway is successful,
-             * the balance of the user's account is returned.
+             * Return the user's account balance
              *
-             * Change the value below based on the Balance response field.
+             * * Note: The code below assumes that the gateway returns a `balance` property
+             * in the response to indicate the user's account balance. You might need to
+             * update this code based on the actual response structure provided by the gateway.
              */
             return $response->balance;
 
@@ -215,10 +192,12 @@ class sample extends Gateway
     }
 
     /**
-     * Other functions if needed!
+     * Other functions can be added here if needed.
      */
 
 }
 ```
 
-By following this guide, you'll be able to seamlessly integrate your preferred SMS gateway into the WP SMS plugin, allowing you to take advantage of its features and functionality.
+By following this guide, you'll be able to integrate your preferred SMS gateway into the WP SMS plugin, allowing you to take advantage of its features and functionality.
+
+If you're a service provider and want to add your gateway to our plugin, you can review the conditions for adding a gateway on the [Add new SMS Gateway](https://wp-sms-pro.com/gateways/add-new/) page and get in touch with us.
