@@ -1,4 +1,4 @@
-This guide will help you add a new SMS gateway to the WP SMS plugin. Follow these steps to integrate your desired gateway and use its features.
+This guide will help you add a new SMS gateway to the WP SMS plugin. Follow these steps to integrate your gateway and use its features.
 
 ### Step 1: Create a New Gateway File
 The new gateway file should be placed in the includes/gateways directory. Name the file using this format: ‍`class-wpsms-gateway-GATEWAY_NAME.php`, replacing GATEWAY_NAME with the actual name of your gateway (e.g., `class-wpsms-gateway-twilio.php`).
