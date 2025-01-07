@@ -1,6 +1,19 @@
+# Getting Started with WP SMS Development
+
+Welcome to the WP SMS development guide! This document will help you set up your development environment, install dependencies, and run unit tests for the WP SMS WordPress plugin.
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed on your system:
+
+- **PHP** (version 7.4 or higher)
+- **Composer**
+- **Node.js** and **NPM**
+- **Git**
+
 ## Running Unit Tests
 
-Unit tests are essential for maintaining code quality. WP Statistics uses PHPUnit for testing.
+Unit tests are essential for maintaining code quality. WP SMS uses PHPUnit for testing.
 
 ### 1. Install PHPUnit and Polyfills
 
