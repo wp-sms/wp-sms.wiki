@@ -17,11 +17,12 @@ Unit tests are essential for maintaining code quality. WP SMS uses PHPUnit for t
 
 ### 1. Install PHPUnit and Polyfills
 
-Install PHPUnit and the Yoast PHPUnit Polyfills globally via Composer:
+Install PHPUnit, Yoast PHPUnit Polyfills, and Faker globally via Composer:
 
 ```bash
 composer global require phpunit/phpunit:"^9.6" --dev
 composer global require yoast/phpunit-polyfills:"^3.0" --dev
+composer global require fakerphp/faker --dev
 ```
 
 Ensure that the Composer global `vendor/bin` directory is in your `PATH`.
