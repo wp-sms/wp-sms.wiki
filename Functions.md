@@ -1,8 +1,8 @@
 This page documents all major **WP SMS** functions available for developers to integrate SMS, forms, and gateway operations into custom code or themes.
 
-# Core Functions
+## Core Functions
 
-## `wp_sms_send()`
+### `wp_sms_send()`
 `wp_sms_send( $to, $msg, $is_flash = false, $from = null, $mediaUrls = [] )`
 
 Sends one or more SMS messages using the currently configured gateway.
@@ -32,7 +32,7 @@ wp_sms_send('+1234567890', 'Urgent message!', true);
 ```
 
 ---
-## `wp_sms_get_option()`
+### `wp_sms_get_option()`
 `wp_sms_get_option( $option_name, $pro = false, $setting_name = '' )`
 
 Retrieves a plugin option value (from WP SMS settings).
@@ -55,7 +55,7 @@ $sender_id    = wp_sms_get_option('gateway_sender_id');
 
 ---
 
-## `wp_sms_initial_gateway()`
+### `wp_sms_initial_gateway()`
 Initializes and returns the **active SMS gateway instance**.
 
 **Returns:** `Gateway` – Gateway class instance ready to send messages.
@@ -64,5 +64,38 @@ Initializes and returns the **active SMS gateway instance**.
 ```php
 $gateway = wp_sms_initial_gateway();
 ```
+
+---
+
+## Utility Functions
+
+### `wp_sms_sanitize_array()`
+`wp_sms_sanitize_array( $array_or_string )`
+
+Recursively sanitizes strings or arrays for safe database or output use.
+
+**Returns:** `mixed` – Sanitized version of the input.
+
+---
+
+### `wp_sms_get_addons()`
+Retrieves all available add-ons with metadata.
+
+**Returns:** `array` – List of add-ons (slug, name, description, etc.).
+
+---
+
+### `wp_sms_get_license_key()`
+`wp_sms_get_license_key( $addOnKey )`
+Fetches the stored license key for a specific add-on.
+
+**Returns:** `string` – License key value.
+
+---
+
+### `wp_sms_check_remote_license( $addOnKey, $licenseKey )`
+Validates an add-on license key with the remote WP SMS server.
+
+**Returns:** `bool` – `true` if valid, otherwise `false`.
 
 ---
