@@ -1,5 +1,3 @@
-## Functions
-
 ### Core Functions
 
 #### `wp_sms_send($to, $msg, $is_flash = false, $from = null, $mediaUrls = [])`
