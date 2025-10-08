@@ -93,7 +93,8 @@ Fetches the stored license key for a specific add-on.
 
 ---
 
-### `wp_sms_check_remote_license( $addOnKey, $licenseKey )`
+### `wp_sms_check_remote_license()`
+`wp_sms_check_remote_license( $addOnKey, $licenseKey )`
 Validates an add-on license key with the remote WP SMS server.
 
 **Returns:** `bool` – `true` if valid, otherwise `false`.
