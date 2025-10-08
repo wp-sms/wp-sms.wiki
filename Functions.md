@@ -2,6 +2,7 @@ This page documents all major **WP SMS** functions available for developers to i
 
 ## Core Functions
 
+###`wp_sms_send`
 `wp_sms_send( $to, $msg, $is_flash = false, $from = null, $mediaUrls = [] )`
 Sends one or more SMS messages using the currently configured gateway.
 
