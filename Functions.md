@@ -160,3 +160,28 @@ Displays a media attachment list from serialized data (used in MMS logs).
 **Returns:** `string` – HTML markup of attached media.
 
 ---
+
+## Country Functions
+
+### `wp_sms_countries()`
+Returns the **Countries component instance**, which handles country lists and formatting.
+
+**Returns:** `Countries` – Countries helper instance.
+
+---
+
+## URL Functions
+
+### `wp_sms_shorturl()`
+`wp_sms_shorturl( $longUrl = '' )`
+
+Shortens a long URL using the configured **URL shortener service** (if enabled).
+
+**Returns:** `string` – Shortened URL.
+
+**Example**
+```php
+$short_link = wp_sms_shorturl('https://example.com/very/long/url');
+```
+
+---
