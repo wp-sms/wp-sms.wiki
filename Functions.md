@@ -100,3 +100,63 @@ Validates an add-on license key with the remote WP SMS server.
 **Returns:** `bool` – `true` if valid, otherwise `false`.
 
 ---
+
+## Form Functions
+
+### `wp_sms_subscriber_form()`
+`wp_sms_subscriber_form( $attributes = [] )`
+
+Displays an **SMS newsletter subscription form**.
+
+**Parameters**
+
+| Name | Type | Description |
+|------|------|--------------|
+| `$attributes` | `array` | Optional form configuration (e.g., `groups`, `class`, `button_label`). |
+
+**Returns:** `string` – Form HTML output.
+
+**Example**
+```php
+echo wp_sms_subscriber_form([
+    'groups' => [1, 2, 3],
+    'class'  => 'my-custom-form'
+]);
+```
+
+---
+
+### `wp_sms_send_sms_form()`
+`wp_sms_send_sms_form( $attributes = [] )`
+
+Displays a **public SMS sending form**.
+
+**Returns:** `string` – Form HTML output (useful for front-end pages or shortcodes).
+
+---
+### `wp_sms_render_mobile_field()`
+`wp_sms_render_mobile_field( $args )`
+
+Renders a mobile number input field with proper validation and country support.
+
+---
+### `wp_sms_render_quick_reply()`
+
+`wp_sms_render_quick_reply( $number, $group_id = false )`
+
+Displays the **Quick Reply interface** for a given number (optionally tied to a group).
+
+**Returns:** `string` – Quick reply HTML content.
+
+---
+
+## Media Functions
+
+### `wp_sms_render_media_list()`
+`wp_sms_render_media_list( $media )`
+
+Displays a media attachment list from serialized data (used in MMS logs).
+
+**Returns:** `string` – HTML markup of attached media.
+
+---
