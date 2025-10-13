@@ -1,5 +1,3 @@
-# Classes and Components
-
 This document provides a comprehensive overview of the classes and components in the WP-SMS WordPress plugin. The plugin follows a modern object-oriented architecture with clear separation of concerns.
 
 ## Table of Contents
