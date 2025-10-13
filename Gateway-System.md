@@ -1,5 +1,3 @@
-# WP-SMS Gateway System
-
 The WP-SMS gateway system provides a comprehensive and extensible framework for integrating with various SMS service providers. It supports over 150 SMS gateways worldwide and provides a consistent interface for sending SMS messages regardless of the underlying provider.
 
 ## Table of Contents
