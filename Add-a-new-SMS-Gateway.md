@@ -1,11 +1,6 @@
 This guide walks you through creating and registering a new gateway in the **WP SMS** plugin. It reflects the current architecture:
 
-- Base class: `WP_SMS\Gateway` (file: `includes/class-wpsms-gateway.php`)
-- HTTP wrapper: `WP_SMS\Components\RemoteRequest` (file: `src/Components/RemoteRequest.php`)
-- Logging: `WP_SMS\Components\Logger` (logged to the Outbox table)
-- Helper utilities: `WP_SMS\Helper` (file: `src/Helper.php`)
-
-> **TL;DR:** Create `includes/gateways/class-wpsms-gateway-{slug}.php` with a class `namespace WP_SMS\Gateway; class {slug} extends \WP_SMS\Gateway`. Add your slug into the **gateways list** (for UI selection), implement `SendSMS()` (+ optional `GetCredit()`), and define `gatewayFields` if you need custom settings.
+**TL;DR:** Create `includes/gateways/class-wpsms-gateway-{slug}.php` with a class `namespace WP_SMS\Gateway; class {slug} extends \WP_SMS\Gateway`. Add your slug into the **gateways list** (for UI selection), implement `SendSMS()` (+ optional `GetCredit()`), and define `gatewayFields` if you need custom settings.
 
 ---
 
