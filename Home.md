@@ -15,6 +15,29 @@ This guide covers:
 - Building assets with Gulp
 - Running unit tests with PHPUnit
 
+## Developer Resources
+
+### Traits
+- [ObjectCacheTrait]()
+- [TransientCacheTrait]()
+
+### Classes
+- [Request]()
+- [TableHandler]()
+- [TransactionHandler]()
+
+### Database Manager
+- [SchemaMaintainer]()
+- [Migration Manager]()
+
+### Components
+- [Assets]()
+- [Singleton]()
+- [View]()
+
+### Front-End Development and CSS Guide
+- [CSS Classes for Conditional Visibility]()
+
 ## Architecture Overview
 
 The WP SMS plugin is designed with a modular architecture to handle various functionalities like visitor tracking, performance reporting, and more. It is structured into several core components:
@@ -36,7 +59,7 @@ For a complete list of guidelines, visit our [Contributing Guide](https://github
 
 We welcome contributions to the WP SMS project! To get started:
 
-1. **Read the Contributing Guide**: Familiarize yourself with our development processes and standards.
+1. **Read the Contributing Guide**: Familiarise yourself with our development processes and standards.
 2. **Fork the Repository**: Create your own fork to work on new features or bug fixes.
 3. **Create a New Branch**: Use descriptive branch names like `feat-your-feature-name`.
 4. **Submit a Pull Request**: Once your changes are ready, submit a pull request for review.
