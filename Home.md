@@ -15,29 +15,6 @@ This guide covers:
 - Building assets with Gulp
 - Running unit tests with PHPUnit
 
-## Developer Resources
-
-### Traits
-- [ObjectCacheTrait]()
-- [TransientCacheTrait]()
-
-### Classes
-- [Request]()
-- [TableHandler]()
-- [TransactionHandler]()
-
-### Database Manager
-- [SchemaMaintainer]()
-- [Migration Manager]()
-
-### Components
-- [Assets]()
-- [Singleton]()
-- [View]()
-
-### Front-End Development and CSS Guide
-- [CSS Classes for Conditional Visibility]()
-
 ## Architecture Overview
 
 The WP SMS plugin is designed with a modular architecture to handle various functionalities like visitor tracking, performance reporting, and more. It is structured into several core components:
