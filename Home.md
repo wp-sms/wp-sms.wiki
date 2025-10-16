@@ -38,8 +38,7 @@ This guide covers:
 - [TransientCacheTrait](https://github.com/wp-sms/wp-sms/wiki/TransientCacheTrait)
 
 ### Classes
-
-
+- [Notification](https://github.com/wp-sms/wp-sms/wiki/Class:-Notification)
 
 ## Architecture Overview
 
