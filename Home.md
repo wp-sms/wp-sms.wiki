@@ -17,10 +17,14 @@ This guide covers:
 
 ## Developer Resources
 
-### Traits
-- [TransientCacheTrait](https://github.com/wp-sms/wp-sms/wiki/TransientCacheTrait)
+### Guide
+- [Add a new SMS Gateway](https://github.com/wp-sms/wp-sms/wiki/Add-a-new-SMS-Gateway)
 
-### Classes
+### Functions
+- [All major WP SMS functions](https://github.com/wp-sms/wp-sms/wiki/Functions)
+
+### Hooks
+- [Hooks Reference](https://github.com/wp-sms/wp-sms/wiki/Hooks-Reference)
 
 ### Database Manager
 - [Migration Manager](https://github.com/wp-sms/wp-sms/wiki/Migration-Manager)
@@ -29,6 +33,13 @@ This guide covers:
 - [Assets](https://github.com/wp-sms/wp-sms/wiki/Component:-Assets)
 - [Singleton](https://github.com/wp-sms/wp-sms/wiki/Component:-Singleton)
 - [View](https://github.com/wp-sms/wp-sms/wiki/Component:-View)
+
+### Traits
+- [TransientCacheTrait](https://github.com/wp-sms/wp-sms/wiki/TransientCacheTrait)
+
+### Classes
+
+
 
 ## Architecture Overview
 
