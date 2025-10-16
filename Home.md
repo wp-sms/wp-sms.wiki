@@ -33,6 +33,8 @@ This guide covers:
 - [Assets](https://github.com/wp-sms/wp-sms/wiki/Component:-Assets)
 - [Singleton](https://github.com/wp-sms/wp-sms/wiki/Component:-Singleton)
 - [View](https://github.com/wp-sms/wp-sms/wiki/Component:-View)
+- [Sms](https://github.com/wp-sms/wp-sms/wiki/Component:-Sms)
+- [RemoteRequest](https://github.com/wp-sms/wp-sms/wiki/Component:-RemoteRequest)
 
 ### Traits
 - [TransientCacheTrait](https://github.com/wp-sms/wp-sms/wiki/TransientCacheTrait)
