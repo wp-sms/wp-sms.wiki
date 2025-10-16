@@ -4,7 +4,7 @@ The View component provides a simple API for loading PHP templates and passing d
 - **File**: `src/Components/View.php`
 - **Templates directory**: `views/` (use paths relative to this directory, without `.php`)
 
-#### Introduction
+## Introduction
 Use `View::load()` to render one or more template files. Pass an associative array to expose data inside the template. Optionally, return the rendered output as a string.
 
 ## Load a single view
