@@ -15,6 +15,21 @@ This guide covers:
 - Building assets with Gulp
 - Running unit tests with PHPUnit
 
+## Developer Resources
+
+### Traits
+- [TransientCacheTrait](https://github.com/wp-sms/wp-sms/wiki/TransientCacheTrait)
+
+### Classes
+
+### Database Manager
+- [Migration Manager](https://github.com/wp-sms/wp-sms/wiki/Migration-Manager)
+
+### Components
+- [Assets](https://github.com/wp-sms/wp-sms/wiki/Component:-Assets)
+- [Singleton](https://github.com/wp-sms/wp-sms/wiki/Component:-Singleton)
+- [View](https://github.com/wp-sms/wp-sms/wiki/Component:-View)
+
 ## Architecture Overview
 
 The WP SMS plugin is designed with a modular architecture to handle various functionalities like visitor tracking, performance reporting, and more. It is structured into several core components:
