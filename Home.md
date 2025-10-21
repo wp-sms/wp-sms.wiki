@@ -18,6 +18,7 @@ This guide covers:
 ## Developer Resources
 
 ### Guide
+- [Gateway Dispatch Philosophy: Bulk vs Single & Template vs Simple API](https://github.com/wp-sms/wp-sms/wiki/Gateway-Dispatch-Philosophy:-Bulk-vs-Single-&-Template-vs-Simple-API)
 - [Add a new SMS Gateway](https://github.com/wp-sms/wp-sms/wiki/Add-a-new-SMS-Gateway)
 
 ### Functions
