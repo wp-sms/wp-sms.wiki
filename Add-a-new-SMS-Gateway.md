@@ -55,6 +55,7 @@ use WP_SMS\Helper;
 class yourgateway extends Gateway
 {
     private $wsdl_link      = 'https://api.yourgateway.com';
+    public  $version        = '2.0';
     public  $tariff         = 'https://yourgateway.com/pricing'; // optional info link
     public  $unitrial       = false;  // true if API returns credit units
     public  $unit;                    // filled by base class (“SMS” or “Credit”)
