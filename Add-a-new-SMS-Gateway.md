@@ -351,6 +351,7 @@ class acme extends Gateway
     public  $bulk_send    = true;
     public  $supportMedia = false;
     public  $has_key      = true;
+    public  $version     = '1.0';
 
     public $gatewayFields = [
         'api_key' => [
